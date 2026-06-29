@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือตอบ Line OA</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#082b47;
+  --navy-2:#123f64;
+  --blue:#1d5f91;
+  --blue-2:#2d79ad;
+  --sky:#83d8ff;
+  --sky-soft:#eaf5fc;
+  --white:#ffffff;
+  --bg:#edf5fa;
+  --text:#17344a;
+  --muted:#637b8d;
+  --border:#d6e5ef;
+  --shadow:0 16px 42px rgba(8,43,71,.14);
+  --shadow-hover:0 20px 45px rgba(8,43,71,.20);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:110px;
+}
+
+body{
+  min-height:100vh;
+  font-family:'Kanit',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(131,216,255,.20), transparent 28%),
+    radial-gradient(circle at 90% 35%, rgba(45,121,173,.10), transparent 30%),
+    linear-gradient(180deg,#e8f2f8 0%,#f8fbfd 45%,#edf5fa 100%);
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(18,63,100,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18,63,100,.025) 1px, transparent 1px);
+  background-size:32px 32px;
+}
+
+button,input{
+  font:inherit;
+}
+
+button,a,input{
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* ===== HEADER ===== */
+.header{
+  position:relative;
+  overflow:hidden;
+  min-height:320px;
+  padding:78px 24px 100px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:var(--white);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255,255,255,.17), transparent 24%),
+    radial-gradient(circle at 18% 88%, rgba(131,216,255,.18), transparent 27%),
+    linear-gradient(135deg,#174f78 0%,#123f64 48%,#082b47 100%);
+  box-shadow:0 14px 35px rgba(8,43,71,.22);
+}
+
+.header::before,
+.header::after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:50%;
+}
+
+.header::before{
+  width:420px;
+  height:420px;
+  top:-225px;
+  right:-100px;
+}
+
+.header::after{
+  width:300px;
+  height:300px;
+  left:-135px;
+  bottom:-190px;
+}
+
+.header h1{
+  position:relative;
+  z-index:1;
+  margin-bottom:14px;
+  font-size:clamp(2rem,5vw,3.65rem);
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:-.5px;
+  text-shadow:0 7px 28px rgba(0,0,0,.22);
+}
+
+.header p{
+  position:relative;
+  z-index:1;
+  max-width:680px;
+  color:rgba(255,255,255,.82);
+  font-size:clamp(.95rem,2vw,1.08rem);
+  font-weight:300;
+  line-height:1.8;
+}
+
+.header p::before{
+  content:"MTI LINE OA RESPONSE GUIDE";
+  display:block;
+  width:max-content;
+  max-width:100%;
+  margin:0 auto 16px;
+  padding:7px 14px;
+  color:#dff5ff;
+  font-size:.76rem;
+  font-weight:500;
+  letter-spacing:1.2px;
+  border:1px solid rgba(255,255,255,.20);
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);
+}
+
+/* ===== SEARCH ===== */
+.search-wrap{
+  position:relative;
+  z-index:20;
+  width:min(760px,calc(100% - 32px));
+  margin:-40px auto 20px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:20px;
+  background:rgba(255,255,255,.96);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(14px);
+}
+
+.search-wrap::before{
+  content:"ค้นหาคำตอบได้ทันที";
+  display:block;
+  margin:0 6px 9px;
+  color:var(--muted);
+  font-size:.78rem;
+  font-weight:400;
+}
+
+#searchInput{
+  width:100%;
+  height:54px;
+  padding:0 18px;
+  color:var(--text);
+  font-size:1rem;
+  border:1px solid var(--border);
+  border-radius:14px;
+  outline:none;
+  background:#f8fbfd;
+  transition:border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+#searchInput::placeholder{
+  color:#8ca0af;
+}
+
+#searchInput:focus{
+  border-color:#4c9bce;
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(45,121,173,.13);
+}
+
+/* ===== CATEGORY NAV ===== */
+.cat-nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  width:min(1180px,calc(100% - 32px));
+  margin:0 auto 32px;
+  padding:12px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:18px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 10px 30px rgba(8,43,71,.10);
+  backdrop-filter:blur(14px);
+}
+
+.cat-nav::-webkit-scrollbar{
+  display:none;
+}
+
+.cat-pill{
+  flex:0 0 auto;
+  padding:10px 15px;
+  color:var(--navy-2);
+  font-size:.88rem;
+  font-weight:500;
+  text-decoration:none;
+  white-space:nowrap;
+  border:1px solid #dce9f1;
+  border-radius:999px;
+  background:#f6fafc;
+  transition:color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+
+.cat-pill:hover{
+  color:#fff;
+  border-color:var(--blue);
+  background:linear-gradient(135deg,var(--blue),var(--navy-2));
+  box-shadow:0 8px 18px rgba(18,63,100,.20);
+  transform:translateY(-2px);
+}
+
+/* ===== CONTENT ===== */
+.container{
+  width:min(1120px,calc(100% - 32px));
+  margin:0 auto;
+  padding-bottom:80px;
+}
+
+.cat-section{
+  scroll-margin-top:105px;
+  margin-bottom:34px;
+  padding:26px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:25px;
+  background:rgba(255,255,255,.96);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+
+.cat-header{
+  margin-bottom:18px;
+  padding-bottom:17px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid #e2edf4;
+}
+
+.cat-header-icon{
+  width:48px;
+  height:48px;
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  font-size:1.35rem;
+  border-radius:15px;
+  background:linear-gradient(135deg,#edf6fb,#dcecf6);
+  box-shadow:inset 0 0 0 1px rgba(29,95,145,.06);
+}
+
+.cat-header-title{
+  font-size:1.27rem;
+  font-weight:600;
+  color:var(--navy-2);
+}
+
+.cat-header-badge{
+  margin-left:auto;
+  padding:5px 11px;
+  color:var(--blue);
+  font-size:.74rem;
+  font-weight:500;
+  border-radius:999px;
+  background:#e8f3fa;
+}
+
+/* category accent */
+#cat-buy .cat-header-icon{background:linear-gradient(135deg,#fff6df,#ffe6a3);}
+#cat-cover .cat-header-icon{background:linear-gradient(135deg,#eaf9ff,#ccefff);}
+#cat-claim .cat-header-icon{background:linear-gradient(135deg,#edf3ff,#dbe6ff);}
+#cat-doc .cat-header-icon{background:linear-gradient(135deg,#edf9f4,#d5f0e2);}
+#cat-cancel .cat-header-icon{background:linear-gradient(135deg,#fff0f0,#ffdada);}
+#cat-misc .cat-header-icon{background:linear-gradient(135deg,#f4efff,#e6dcff);}
+
+/* ===== Q&A CARD ===== */
+.qa-card{
+  position:relative;
+  margin-bottom:14px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  border-radius:17px;
+  background:linear-gradient(145deg,#ffffff 0%,#f7fbfd 100%);
+  transition:border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.qa-card:last-child{
+  margin-bottom:0;
+}
+
+.qa-card:hover{
+  border-color:#b8d5e6;
+  box-shadow:0 10px 25px rgba(8,43,71,.08);
+}
+
+.qa-card.open{
+  border-color:rgba(29,95,145,.48);
+  box-shadow:0 14px 30px rgba(8,43,71,.11);
+  transform:translateY(-1px);
+}
+
+.question{
+  min-height:64px;
+  padding:17px 55px 17px 19px;
+  display:flex;
+  align-items:center;
+  color:var(--text);
+  font-size:.98rem;
+  font-weight:500;
+  line-height:1.55;
+  cursor:pointer;
+  user-select:none;
+  background:linear-gradient(90deg,rgba(232,243,250,.55),transparent 70%);
+  transition:color .22s ease, background .22s ease;
+}
+
+.qa-card.open .question{
+  color:var(--navy-2);
+  background:linear-gradient(90deg,#e8f3fa 0%,#f7fbfd 100%);
+}
+
+.question-toggle{
+  position:absolute;
+  top:17px;
+  right:18px;
+  width:30px;
+  height:30px;
+  display:grid;
+  place-items:center;
+  color:var(--blue);
+  font-size:1rem;
+  border-radius:9px;
+  background:#e5f1f8;
+  transition:transform .25s ease, color .25s ease, background .25s ease;
+}
+
+.qa-card.open .question-toggle{
+  color:#fff;
+  background:var(--blue);
+  transform:rotate(180deg);
+}
+
+.answer{
+  max-height:0;
+  padding:0 20px;
+  overflow:hidden;
+  white-space:pre-wrap;
+  color:#415d70;
+  font-size:.91rem;
+  font-weight:300;
+  line-height:1.85;
+  opacity:0;
+  border-top:0 solid #e2edf4;
+  transition:max-height .45s ease, padding .35s ease, opacity .3s ease, border-width .3s ease;
+}
+
+.qa-card.open .answer{
+  max-height:3500px;
+  padding:20px;
+  opacity:1;
+  border-top-width:1px;
+}
+
+.copy-btn{
+  width:calc(100% - 40px);
+  margin:0 20px;
+  max-height:0;
+  padding:0 16px;
+  overflow:hidden;
+  color:#fff;
+  font-size:.84rem;
+  font-weight:500;
+  border:0;
+  border-radius:11px;
+  cursor:pointer;
+  opacity:0;
+  background:linear-gradient(135deg,var(--blue),var(--navy-2));
+  box-shadow:0 8px 18px rgba(18,63,100,.18);
+  transition:max-height .35s ease, margin .35s ease, padding .35s ease, opacity .25s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.qa-card.open .copy-btn{
+  max-height:50px;
+  margin:0 20px 20px;
+  padding:11px 16px;
+  opacity:1;
+}
+
+.copy-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 11px 23px rgba(18,63,100,.25);
+}
+
+.copy-btn.copied{
+  background:linear-gradient(135deg,#16865c,#0f6646);
+}
+
+/* ===== BACK BUTTON ===== */
+.back-btn{
+  width:max-content;
+  margin:34px auto 0;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:.9rem;
+  font-weight:500;
+  text-decoration:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--navy-2));
+  box-shadow:0 10px 22px rgba(18,63,100,.22);
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+
+.back-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 28px rgba(18,63,100,.28);
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width:760px){
+  .header{
+    min-height:290px;
+    padding:62px 18px 88px;
+  }
+
+  .header h1{
+    font-size:2.25rem;
+  }
+
+  .search-wrap{
+    margin-top:-34px;
+    border-radius:17px;
+  }
+
+  .cat-nav{
+    justify-content:flex-start;
+    top:0;
+    padding:10px;
+    border-radius:15px;
+  }
+
+  .container{
+    width:min(100% - 22px,1120px);
+  }
+
+  .cat-section{
+    padding:18px;
+    border-radius:20px;
+  }
+
+  .cat-header{
+    gap:10px;
+  }
+
+  .cat-header-icon{
+    width:43px;
+    height:43px;
+  }
+
+  .cat-header-title{
+    font-size:1.08rem;
+  }
+
+  .cat-header-badge{
+    font-size:.68rem;
+  }
+
+  .question{
+    padding:15px 50px 15px 16px;
+    font-size:.91rem;
+  }
+
+  .question-toggle{
+    top:15px;
+    right:14px;
+  }
+
+  .qa-card.open .answer{
+    padding:17px;
+    font-size:.86rem;
+  }
+
+  .copy-btn,
+  .qa-card.open .copy-btn{
+    width:calc(100% - 34px);
+    margin-left:17px;
+    margin-right:17px;
+  }
+}
+
+@media (max-width:420px){
+  .header h1{
+    font-size:1.95rem;
+  }
+
+  .header p::before{
+    font-size:.67rem;
+    letter-spacing:.8px;
+  }
+
+  #searchInput{
+    height:50px;
+    font-size:.92rem;
+  }
+
+  .cat-section{
+    padding:15px;
+  }
+
+  .cat-header-badge{
+    display:none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>💬 คู่มือตอบ Line OA</h1>
+  <p>รวมคำถามและคำตอบมาตรฐานสำหรับลูกค้า</p>
+</div>
+
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="🔍 ค้นหาคำถาม..." oninput="searchQA()">
+</div>
+
+<!-- CATEGORY NAV PILLS -->
+<div class="cat-nav" id="catNav">
+  <a class="cat-pill" data-cat="buy"    href="#cat-buy">    🛒 ซื้อประกัน</a>
+  <a class="cat-pill" data-cat="cover"  href="#cat-cover">  🩺 ความคุ้มครอง</a>
+  <a class="cat-pill" data-cat="claim"  href="#cat-claim">  📋 เคลมสินไหม</a>
+  <a class="cat-pill" data-cat="doc"    href="#cat-doc">    📁 เอกสาร</a>
+  <a class="cat-pill" data-cat="cancel" href="#cat-cancel">  ❌ ยกเลิก/คืนเบี้ย</a>
+  <a class="cat-pill" data-cat="misc"   href="#cat-misc">   💬 ทั่วไป</a>
+</div>
+
+<div class="container">
+
+  <!-- ===== หมวด: ซื้อประกัน ===== -->
+  <div class="cat-section" id="cat-buy">
+    <div class="cat-header">
+      <span class="cat-header-icon">🛒</span>
+      <span class="cat-header-title">ซื้อประกัน</span>
+      <span class="cat-header-badge">2 คำถาม</span>
+    </div>
+
+    <div class="qa-card" data-cat="buy">
+      <div class="question" onclick="toggleCard(this)">
+        📌 ลิงก์ซื้อประกัน
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_buy1">สามารถซื้อผ่านลิงค์ที่แนบมานี้ได้เลยครับ/ค่ะ
+https://mtidoe.muangthaiinsurance.com/product/Portal/?enckey=LNmU9dx1
+
+บริษัทมีแผนประกันภัย ดังนี้
+ประเภทความคุ้มครอง 6 เดือน เบี้ยชำระ 990 บาท
+ประเภทความคุ้มครอง 1 ปี เบี้ยชำระ 1,790 บาท
+
+***เมื่อชำระเบี้ยประกันภัยเรียบร้อยแล้วสามารถดาวน์โหลดใบรับรองได้ทันที***</div>
+      <button class="copy-btn" onclick="copyText('q_buy1',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="buy">
+      <div class="question" onclick="toggleCard(this)">
+        📌 สำนักงานจัดหางานตรวจมาบอกว่าต้อง 1 ปีขึ้นไป
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_buy2">ถ้าหากนายจ้างธุรกิจเป็น เกษตรต่อเนื่อง / ปศุสัตว์ / งานบ้าน / ประมง ครับ จะต้องซื้อ 1 ปีครับ</div>
+      <button class="copy-btn" onclick="copyText('q_buy2',this)">📋 คัดลอกข้อความ</button>
+    </div>
+  </div>
+
+  <!-- ===== หมวด: ความคุ้มครอง ===== -->
+  <div class="cat-section" id="cat-cover">
+    <div class="cat-header">
+      <span class="cat-header-icon">🩺</span>
+      <span class="cat-header-title">ความคุ้มครอง</span>
+      <span class="cat-header-badge">3 คำถาม</span>
+    </div>
+
+    <div class="qa-card" data-cat="cover">
+      <div class="question" onclick="toggleCard(this)">
+        📌 เงื่อนไขความคุ้มครอง ประกันแรงงานต่างด้าว
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_cov1">🔹 ประกันสุขภาพ คุ้มครองค่ารักษาพยาบาลที่เกิดขึ้นจาก เจ็บป่วย และอุบัติเหตุ
+🔹 คุ้มครองค่ารักษาจากโควิด (มีระยะเวลารอคอย 14 วัน นับจากวันที่ทำประกัน)
+
+🩺 ผลประโยชน์ตามการคุ้มครองของกรมธรรม์
+🟦 IPD ผู้ป่วยใน
+ค่ารักษาพยาบาลจากอุบัติเหตุและเจ็บป่วย สูงสุด 150,000 บาท
+🟦 OPD ผู้ป่วยนอก
+ค่ารักษาพยาบาลจากอุบัติเหตุและเจ็บป่วย 1,000 บาท/ครั้ง สูงสุด 15 ครั้ง
+🟩 การเสียชีวิต/สูญเสียอวัยวะ/สายตา/ทุพพลภาพถาวรสิ้นเชิง (อบ.1)
+จากอุบัติเหตุทั่วไป (ไม่รวมการถูกฆาตกรรม/ถูกทำร้ายร่างกาย และการขับขี่หรือโดยสาร จยย.) 100,000 บาท
+
+⚠️ ไม่คุ้มครอง (Exclusions)
+❌ อาการหรือโรคที่เคยเป็นหรือรักษามาก่อนทำประกัน
+❌ ผ่าตัดหรือรักษาเพื่อความสวยงาม (สิว ฝ้า กระ รังแค ผมร่วง ฯลฯ)
+❌ ตั้งครรภ์ คลอดบุตร
+❌ ทันตกรรม
+❌ โรคเอดส์ กามโรค โรคติดต่อทางเพศสัมพันธ์
+❌ การตรวจ/รักษา/ใช้ยาเพื่อชะลอวัย (Anti-aging)
+
+🕊️ กรณีเสียชีวิต
+🔷 คุ้มครองเฉพาะการเสียชีวิตจากอุบัติเหตุเท่านั้น
+🔷 หากป่วยและเสียชีวิต → ไม่สามารถรับสินไหมเสียชีวิต
+🔷 แต่ถ้ามีค่ารักษาพยาบาล → สามารถเคลมค่ารักษาได้
+
+❌ ไม่คุ้มครองโรคหรืออาการที่เคยเป็นก่อนทำประกัน</div>
+      <button class="copy-btn" onclick="copyText('q_cov1',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="cover">
+      <div class="question" onclick="toggleCard(this)">
+        📌 ค้นหารายชื่อโรงพยาบาล
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_cov2">Link ค้นหารายชื่อโรงพยาบาล
+https://www.muangthaiinsurance.com/th/service/hospital</div>
+      <button class="copy-btn" onclick="copyText('q_cov2',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="cover">
+      <div class="question" onclick="toggleCard(this)">
+        📌 กลุ่มชาติพันธุ์
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_cov3">ขออภัยในความไม่สะดวกครับ
+ตอนนี้ทางเมืองไทย ยังไม่มีประกันที่ครอบคลุมสำหรับกลุ่มชาติพันธุ์ที่ไม่มีสถานะทางทะเบียนครับ</div>
+      <button class="copy-btn" onclick="copyText('q_cov3',this)">📋 คัดลอกข้อความ</button>
+    </div>
+  </div>
+
+  <!-- ===== หมวด: เคลมสินไหม ===== -->
+  <div class="cat-section" id="cat-claim">
+    <div class="cat-header">
+      <span class="cat-header-icon">📋</span>
+      <span class="cat-header-title">เคลมสินไหม</span>
+      <span class="cat-header-badge">5 คำถาม</span>
+    </div>
+
+    <div class="qa-card" data-cat="claim">
+      <div class="question" onclick="toggleCard(this)">
+        📌 กรณีไม่ใช่ รพ. คู่สัญญา (สำรองจ่าย)
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_clm1">ซึ่งต้องส่งเอกสารมาเรียกร้องสินไหมดังนี้ครับ
+1. แบบฟอร์มเคลม https://mticonnect-resources.muangthaiinsurance.com/claim-info-form/PAClaimForm.pdf
+2. ใบรับรองการทำประกันภัย, ใบอนุญาตทำงาน/บต.50
+3. ใบรับรองแพทย์
+4. ใบเสร็จตัวจริง
+5. ประวัติการรักษาครั้งนี้
+6. สำเนา bookbank
+หากแรงงานไม่มี bookbank ในไทย รบกวนทำหนังสือมอบอำนาจให้นายจ้างหรือผู้อื่นรับแทน
+
+** กรณีลูกจ้างไม่มีบัญชีธนาคารในไทย รบกวนขอเพิ่มดังนี้ **
+1. หนังสือมอบอำนาจ เซ็นยินยอมให้โอนค่าสินไหมเข้าบัญชีนายจ้าง
+2. สำเนาบัตรประชาชนนายจ้าง
+3. สำเนา bookbank นายจ้าง
+
+โปรดส่งเอกสารมาที่
+ส่วนสินไหมประกันอุบัติเหตุและสุขภาพ
+บมจ.เมืองไทยประกันภัย
+252 ถ.รัชดาภิเษก ห้วยขวาง กทม. 10310</div>
+      <button class="copy-btn" onclick="copyText('q_clm1',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="claim">
+      <div class="question" onclick="toggleCard(this)">
+        📌 เคลม — กรณีลูกจ้างไม่มีบัญชีธนาคารในไทย
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_clm2">การเคลม
+กรณีลูกจ้างไม่มีบัญชีธนาคารในไทย รบกวนขอเพิ่มดังนี้
+1. หนังสือมอบอำนาจ เซ็นยินยอมให้โอนค่าสินไหมเข้าบัญชีนายจ้าง
+2. สำเนาบัตรประชาชนนายจ้าง
+3. สำเนา bookbank นายจ้าง</div>
+      <button class="copy-btn" onclick="copyText('q_clm2',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="claim">
+      <div class="question" onclick="toggleCard(this)">
+        📌 ติดตามการเคลม
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_clm3">สามารถโทรสอบถาม TPA 02-660-1213
+รบกวนเตรียมข้อมูลตามใบประกันไว้ด้วยนะครับ</div>
+      <button class="copy-btn" onclick="copyText('q_clm3',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="claim">
+      <div class="question" onclick="toggleCard(this)">
+        📌 พิจารณานานไหม
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_clm4">ระยะเวลาพิจารณาประมาณ 15–30 วันทำการ
+โดยนับจากวันที่บริษัทได้รับเอกสารครบถ้วนเรียบร้อยแล้วครับ</div>
+      <button class="copy-btn" onclick="copyText('q_clm4',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="claim">
+      <div class="question" onclick="toggleCard(this)">
+        📌 สินไหมขอเอกสารเพิ่มเติม ทำไมไม่บอกตั้งแต่แรก
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_clm5">แอดมินต้องขออภัยด้วยครับที่ทำให้ไม่สะดวกนะครับ
+เอกสารที่แจ้งในตอนแรกเป็นเอกสารเบื้องต้นสำหรับส่งเรื่องให้ฝ่ายสินไหมตรวจสอบครับ หลังจากทางสินไหมพิจารณาแล้ว หากข้อมูลยังไม่เพียงพอ ฝ่ายสินไหมอาจขอเอกสารเพิ่มเติมได้ครับ
+
+แอดมินไม่ได้เป็นผู้พิจารณาเคลมโดยตรง แต่จะช่วยประสานงานตามรายการที่ฝ่ายสินไหมแจ้งมาให้ครับ 🙏</div>
+      <button class="copy-btn" onclick="copyText('q_clm5',this)">📋 คัดลอกข้อความ</button>
+    </div>
+  </div>
+
+  <!-- ===== หมวด: เอกสาร ===== -->
+  <div class="cat-section" id="cat-doc">
+    <div class="cat-header">
+      <span class="cat-header-icon">📁</span>
+      <span class="cat-header-title">เอกสาร</span>
+      <span class="cat-header-badge">2 คำถาม</span>
+    </div>
+
+    <div class="qa-card" data-cat="doc">
+      <div class="question" onclick="toggleCard(this)">
+        📌 ขอใบเสร็จ
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_doc1">1. สำหรับใบเสร็จจะออกให้ภายหลังจากการซื้อภาย 7-15 วันทำการค่ะ</div>
+      <button class="copy-btn" onclick="copyText('q_doc1',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="doc">
+      <div class="question" onclick="toggleCard(this)">
+        📌 การสอบถามสินไหมทางอีเมล
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_doc2">ให้แนบเอกสารไปด้วยครับ</div>
+      <button class="copy-btn" onclick="copyText('q_doc2',this)">📋 คัดลอกข้อความ</button>
+    </div>
+  </div>
+
+  <!-- ===== หมวด: ยกเลิก/คืนเบี้ย ===== -->
+  <div class="cat-section" id="cat-cancel">
+    <div class="cat-header">
+      <span class="cat-header-icon">❌</span>
+      <span class="cat-header-title">ยกเลิก / คืนเบี้ย</span>
+      <span class="cat-header-badge">1 คำถาม</span>
+    </div>
+
+    <div class="qa-card" data-cat="cancel">
+      <div class="question" onclick="toggleCard(this)">
+        📌 ยกเลิกกรมธรรม์คืนเบี้ย / ติดตามเบี้ยคืน
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_can1">ยกเลิกกรมธรรม์คืนเบี้ย/ติดตามเบี้ยคืน/สอบถาม รบกวน Add line : https://lin.ee/ma6s7Ob
+โดยแนบเอกสารดังต่อไปนี้
+1.ใบรับรองการทำประกันของผู้ที่ต้องการยกเลิก
+2.ใบเสร็จ(Pay-In) ที่จ่ายเข้ามา
+3.สำเนาบัตรประชาชน หรือ ภพ.20 โดยให้ระบุว่า "ใช้เพื่อขอเงินคืนจากการโอนผิดไม่ได้ต้องการทำประกันภัยตั้งแต่แรก"
+4.หน้าBookBankที่มีชื่อตรงกับข้อ 3</div>
+      <button class="copy-btn" onclick="copyText('q_can1',this)">📋 คัดลอกข้อความ</button>
+    </div>
+  </div>
+
+  <!-- ===== หมวด: ทั่วไป ===== -->
+  <div class="cat-section" id="cat-misc">
+    <div class="cat-header">
+      <span class="cat-header-icon">💬</span>
+      <span class="cat-header-title">ทั่วไป</span>
+      <span class="cat-header-badge">2 คำถาม</span>
+    </div>
+
+    <div class="qa-card" data-cat="misc">
+      <div class="question" onclick="toggleCard(this)">
+        📌 ไม่รู้ว่าลูกค้าต้องการอะไร
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_mis1">ติดต่อด้านใดครับ</div>
+      <button class="copy-btn" onclick="copyText('q_mis1',this)">📋 คัดลอกข้อความ</button>
+    </div>
+
+    <div class="qa-card" data-cat="misc">
+      <div class="question" onclick="toggleCard(this)">
+        📌 รับเรื่อง
+        <span class="question-toggle">▾</span>
+      </div>
+      <div class="answer" id="q_mis2">แอดมินรับเรื่องตรวจสอบให้ครับ หากเรียบร้อยครับมีความคืบหน้าอย่างไรจะรีบแจ้งให้ทราบอีกครั้งนะครับ</div>
+      <button class="copy-btn" onclick="copyText('q_mis2',this)">📋 คัดลอกข้อความ</button>
+    </div>
+  </div>
+
+  <a href="index.html" class="back-btn">← กลับหน้าหลัก</a>
+</div>
+
+<script>
+// toggle accordion
+function toggleCard(questionEl) {
+  const card = questionEl.closest('.qa-card');
+  card.classList.toggle('open');
+}
+
+// copy text
+function copyText(id, btn) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ คัดลอกแล้ว';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = '📋 คัดลอกข้อความ';
+      btn.classList.remove('copied');
+    }, 1800);
+  });
+}
+
+// search — แสดงการ์ดที่ตรงกัน, ซ่อน section ที่ว่าง
+function searchQA() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.qa-card');
+  const sections = document.querySelectorAll('.cat-section');
+  const nav = document.getElementById('catNav');
+
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if (!q || text.includes(q)) {
+      card.classList.remove('hidden');
+      if (q) card.classList.add('open'); // auto-expand matches
+    } else {
+      card.classList.add('hidden');
+      card.classList.remove('open');
+    }
+  });
+
+  // hide sections with no visible cards
+  sections.forEach(sec => {
+    const visible = [...sec.querySelectorAll('.qa-card')].some(c => !c.classList.contains('hidden'));
+    sec.classList.toggle('hidden', !visible);
+  });
+
+  // hide nav pills when searching
+  nav.style.display = q ? 'none' : 'flex';
+}
+
+// smooth scroll for anchor pills
+document.querySelectorAll('.cat-pill').forEach(pill => {
+  pill.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(pill.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>

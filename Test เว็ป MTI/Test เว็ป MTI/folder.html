@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>สแกนเลขประจำตัวคนต่างด้าว | MTI Labour Portal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#082b47;
+  --navy-2:#123f64;
+  --blue:#1d5f91;
+  --blue-2:#2877ad;
+  --sky:#83d8ff;
+  --sky-soft:#eaf5fc;
+  --bg:#edf5fa;
+  --card:#ffffff;
+  --text:#142f43;
+  --muted:#61798b;
+  --border:#d5e4ee;
+  --success:#1f8b4c;
+  --success-bg:#eaf8ef;
+  --danger:#c83d3d;
+  --danger-bg:#fff1f1;
+  --warning:#b86700;
+  --warning-bg:#fff6e8;
+  --shadow:0 16px 42px rgba(16,65,101,.15);
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  min-height:100vh;
+  font-family:'Kanit',sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top right, rgba(64,139,193,.12), transparent 28%),
+    linear-gradient(180deg,#e9f2f8 0%,#f8fbfd 52%,#e8f2f8 100%);
+}
+
+button,
+input {
+  font-family:'Kanit',sans-serif;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+/* Top bar */
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  min-height:72px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  color:#fff;
+  background:rgba(17,61,96,.97);
+  border-bottom:1px solid rgba(255,255,255,.14);
+  box-shadow:0 5px 22px rgba(7,39,64,.25);
+  backdrop-filter:blur(14px);
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:1.12rem;
+  font-weight:600;
+}
+
+.brand-icon {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  font-size:1.35rem;
+  color:var(--navy-2);
+  background:linear-gradient(135deg,#fff,#dcecf7);
+  box-shadow:0 7px 18px rgba(4,31,51,.24);
+}
+
+.back-button {
+  padding:9px 16px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:10px;
+  background:rgba(255,255,255,.08);
+  font-size:.9rem;
+  transition:.25s ease;
+}
+
+.back-button:hover {
+  color:var(--navy-2);
+  background:#fff;
+  transform:translateY(-2px);
+}
+
+/* Hero */
+.hero {
+  position:relative;
+  min-height:330px;
+  padding:68px 7% 105px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  color:#fff;
+  background:
+    radial-gradient(circle at 83% 22%,rgba(255,255,255,.16),transparent 22%),
+    radial-gradient(circle at 18% 92%,rgba(93,170,222,.22),transparent 29%),
+    linear-gradient(135deg,#174f78 0%,#123f64 50%,#082b47 100%);
+}
+
+.hero::before,
+.hero::after {
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.11);
+}
+
+.hero::before {
+  width:430px;
+  height:430px;
+  top:-210px;
+  right:-120px;
+}
+
+.hero::after {
+  width:330px;
+  height:330px;
+  bottom:-230px;
+  left:-85px;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:900px;
+}
+
+.hero-label {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:17px;
+  padding:7px 14px;
+  border:1px solid rgba(255,255,255,.23);
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  font-size:.84rem;
+}
+
+.hero-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--sky);
+  box-shadow:0 0 0 5px rgba(131,216,255,.15);
+}
+
+.hero h1 {
+  max-width:850px;
+  margin-bottom:14px;
+  font-size:clamp(2rem,4.8vw,3.55rem);
+  line-height:1.22;
+  font-weight:700;
+  text-shadow:0 6px 25px rgba(0,0,0,.22);
+}
+
+.hero p {
+  max-width:750px;
+  color:rgba(255,255,255,.82);
+  font-size:clamp(.95rem,2vw,1.08rem);
+  font-weight:300;
+  line-height:1.8;
+}
+
+.hero-badges {
+  margin-top:24px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.hero-badges span {
+  padding:8px 13px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;
+  background:rgba(255,255,255,.08);
+  font-size:.82rem;
+}
+
+/* Main layout */
+.container {
+  position:relative;
+  z-index:10;
+  width:min(1180px,calc(100% - 36px));
+  margin:-58px auto 70px;
+}
+
+.card {
+  margin-bottom:22px;
+  padding:34px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:26px;
+  background:rgba(255,255,255,.98);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(12px);
+}
+
+.section-head {
+  margin-bottom:24px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:22px;
+}
+
+.section-kicker {
+  display:block;
+  margin-bottom:6px;
+  color:var(--blue);
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:1.25px;
+  text-transform:uppercase;
+}
+
+h2,
+h3 {
+  color:var(--text);
+}
+
+h2 {
+  font-size:clamp(1.45rem,3vw,2rem);
+  line-height:1.35;
+}
+
+.section-description {
+  margin-top:7px;
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.7;
+}
+
+.mode-badge {
+  flex-shrink:0;
+  padding:8px 13px;
+  border-radius:999px;
+  color:var(--navy-2);
+  background:var(--sky-soft);
+  border:1px solid #d3e8f5;
+  font-size:.78rem;
+  font-weight:500;
+}
+
+/* Upload zone */
+#dropZone {
+  position:relative;
+  min-height:195px;
+  padding:34px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  cursor:pointer;
+  overflow:hidden;
+  color:var(--muted);
+  border:2px dashed #5a98c3;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(72,151,205,.12),transparent 45%),
+    #f7fbfe;
+  transition:.25s ease;
+}
+
+#dropZone::before {
+  content:"";
+  width:64px;
+  height:64px;
+  margin-bottom:16px;
+  display:grid;
+  place-items:center;
+  border-radius:18px;
+  background:linear-gradient(135deg,#eaf4fa,#d5e8f5);
+  box-shadow:inset 0 0 0 1px rgba(23,79,120,.08);
+}
+
+#dropZone::after {
+  content:"📥";
+  position:absolute;
+  top:47px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:2rem;
+}
+
+#dropZone:hover,
+#dropZone.hover {
+  border-color:var(--blue);
+  background:#edf7fd;
+  transform:translateY(-2px);
+}
+
+#dropZone.ready {
+  color:#1d743f;
+  border-color:#49a66e;
+  background:var(--success-bg);
+}
+
+#dropZone small {
+  display:block;
+  margin-top:8px;
+  color:#7b8d99 !important;
+  font-size:.78rem;
+  line-height:1.6;
+}
+
+/* Buttons */
+.btn-row {
+  margin-top:16px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+button {
+  min-height:49px;
+  padding:12px 18px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:.94rem;
+  font-weight:500;
+  transition:.25s ease;
+}
+
+#scanBtn {
+  color:#fff;
+  background:linear-gradient(135deg,var(--blue),var(--navy-2));
+  box-shadow:0 9px 20px rgba(18,63,100,.22);
+}
+
+#scanBtn:hover {
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,var(--blue-2),#174f78);
+  box-shadow:0 12px 25px rgba(18,63,100,.28);
+}
+
+#scanBtn:disabled {
+  cursor:not-allowed;
+  transform:none;
+  opacity:.55;
+  box-shadow:none;
+}
+
+#clearBtn {
+  color:#4a5d6a;
+  border:1px solid #d7e2e9;
+  background:#f3f6f8;
+}
+
+#clearBtn:hover {
+  color:#273d4c;
+  background:#e7edf1;
+  transform:translateY(-2px);
+}
+
+/* Progress */
+#progress {
+  display:none;
+  margin-top:19px;
+  padding:16px;
+  border:1px solid #d6e6f0;
+  border-radius:15px;
+  background:#f4f9fc;
+}
+
+.progress-bar-wrap {
+  height:10px;
+  overflow:hidden;
+  border-radius:999px;
+  background:#dce8ef;
+}
+
+.progress-bar {
+  width:0%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--blue-2),var(--sky));
+  transition:width .3s;
+}
+
+#progressText {
+  margin-top:8px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+#status {
+  min-height:24px;
+  margin-top:13px;
+  color:var(--muted);
+  font-size:.86rem;
+  line-height:1.6;
+}
+
+/* Results */
+.result-head {
+  margin-bottom:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+
+#resultTitle {
+  font-size:1.12rem;
+  line-height:1.6;
+}
+
+#duplicateSummary {
+  display:none;
+  margin:0 0 16px;
+  padding:14px 16px;
+  border:1px solid #f2c778;
+  border-radius:13px;
+  color:#754000;
+  background:var(--warning-bg);
+  font-size:.86rem;
+  line-height:1.65;
+}
+
+.table-wrap {
+  width:100%;
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+
+table {
+  width:100%;
+  min-width:790px;
+  border-collapse:collapse;
+  font-size:.84rem;
+  background:#fff;
+}
+
+th {
+  padding:13px 10px;
+  color:#fff;
+  white-space:nowrap;
+  text-align:center;
+  font-weight:500;
+  background:linear-gradient(135deg,#174f78,#123f64);
+}
+
+th small {
+  color:rgba(255,255,255,.72);
+  font-weight:300;
+}
+
+td {
+  padding:12px 10px;
+  border-bottom:1px solid #e8eef2;
+  text-align:center;
+  vertical-align:middle;
+}
+
+tbody tr:nth-child(even) td {
+  background:#f8fbfd;
+}
+
+tr:hover td {
+  background:#edf6fc !important;
+}
+
+tr.is-dup td {
+  background:#fff8ef !important;
+}
+
+tr.is-dup:hover td {
+  background:#fff1df !important;
+}
+
+.alien-id,
+.alien-id-dup {
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:7px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.8rem;
+  font-weight:700;
+}
+
+.alien-id {
+  color:#a82929;
+  background:#fff0f0;
+}
+
+.alien-id-dup {
+  color:#a65000;
+  background:#ffe6c6;
+}
+
+.badge-ok,
+.badge-miss,
+.badge-dup {
+  display:inline-block;
+  padding:4px 9px;
+  border-radius:999px;
+  font-size:.74rem;
+  white-space:nowrap;
+}
+
+.badge-ok {
+  color:#1a7a30;
+  background:#e6f4ea;
+}
+
+.badge-miss {
+  color:#b92f2f;
+  background:#fff0f0;
+}
+
+.badge-dup {
+  color:#a65000;
+  background:#ffe6bf;
+}
+
+#exportBtn {
+  display:none;
+  width:100%;
+  margin-top:15px;
+  color:#fff;
+  background:linear-gradient(135deg,#23934f,#176f3b);
+  box-shadow:0 9px 20px rgba(31,139,76,.2);
+}
+
+#exportBtn:hover {
+  transform:translateY(-2px);
+  background:linear-gradient(135deg,#2aa75b,#1b7c43);
+}
+
+/* Information */
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:19px;
+}
+
+.info-item {
+  padding:15px;
+  border:1px solid #dae7ef;
+  border-radius:14px;
+  background:#f7fbfd;
+}
+
+.info-item strong {
+  display:block;
+  margin-bottom:4px;
+  color:var(--navy-2);
+  font-size:.85rem;
+}
+
+.info-item span {
+  color:var(--muted);
+  font-size:.78rem;
+  line-height:1.55;
+}
+
+footer {
+  padding:27px 7%;
+  text-align:center;
+  color:rgba(255,255,255,.72);
+  background:var(--navy);
+  font-size:.82rem;
+}
+
+footer strong {
+  color:#fff;
+  font-weight:500;
+}
+
+/* Responsive */
+@media (max-width:800px) {
+  .topbar {
+    padding:13px 18px;
+  }
+
+  .hero {
+    padding:56px 22px 94px;
+  }
+
+  .container {
+    width:min(100% - 24px,1180px);
+    margin-top:-48px;
+  }
+
+  .card {
+    padding:24px 18px;
+    border-radius:21px;
+  }
+
+  .section-head,
+  .result-head {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .info-grid {
+    grid-template-columns:1fr;
+  }
+}
+
+@media (max-width:520px) {
+  .brand span:last-child {
+    display:none;
+  }
+
+  .back-button {
+    padding:8px 11px;
+    font-size:.78rem;
+  }
+
+  .hero h1 {
+    font-size:2rem;
+  }
+
+  .hero-badges {
+    gap:7px;
+  }
+
+  .hero-badges span {
+    padding:7px 10px;
+    font-size:.74rem;
+  }
+
+  .btn-row {
+    grid-template-columns:1fr;
+  }
+
+  #dropZone {
+    min-height:190px;
+    padding:32px 16px 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <span class="brand-icon">🛡️</span>
+    <span>MTI Labour Portal</span>
+  </a>
+
+  <a href="index.html" class="back-button">
+    ← กลับหน้าหลัก
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">
+      <span class="hero-dot"></span>
+      MTI Document Scanner
+    </div>
+
+    <h1>สแกนเลขประจำตัวคนต่างด้าว</h1>
+
+    <p>
+      อัปโหลดรูปภาพหรือไฟล์ PDF เพื่อค้นหาเลขประจำตัวคนต่างด้าว
+      13 หลักที่ขึ้นต้นด้วย 66 พร้อมตรวจสอบเลขซ้ำและส่งออกเป็นไฟล์ CSV
+    </p>
+
+    <div class="hero-badges">
+      <span>✓ รองรับสูงสุด 50 หน้า</span>
+      <span>✓ JPG · PNG · WEBP · PDF</span>
+      <span>✓ ตรวจสอบเลขซ้ำอัตโนมัติ</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section class="card">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Upload & Scan</span>
+        <h2>อัปโหลดเอกสารเพื่อเริ่มสแกน</h2>
+        <p class="section-description">
+          สามารถเลือกหลายไฟล์พร้อมกัน หรือลากไฟล์มาวางในพื้นที่ด้านล่าง
+        </p>
+      </div>
+
+      <span class="mode-badge">⚡ โหมด 50 ราย</span>
+    </div>
+
+    <div id="dropZone">
+      คลิกหรือลากไฟล์มาวาง
+      <small>
+        รองรับ JPG, PNG, WEBP และ PDF · แนะนำครั้งละไม่เกิน 50 ราย
+      </small>
+    </div>
+
+    <input
+      type="file"
+      id="fileInput"
+      accept="image/*,application/pdf"
+      multiple
+      hidden
+    >
+
+    <div class="btn-row">
+      <button id="scanBtn" type="button" onclick="startScan()">
+        🔍 เริ่มสแกนไฟล์
+      </button>
+
+      <button id="clearBtn" type="button" onclick="clearAll()">
+        🗑 ล้างข้อมูล
+      </button>
+    </div>
+
+    <div id="progress">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="bar"></div>
+      </div>
+      <div id="progressText">กำลังเตรียม...</div>
+    </div>
+
+    <div id="status" aria-live="polite"></div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>เลขที่ระบบค้นหา</strong>
+        <span>เลข 13 หลักที่ขึ้นต้นด้วย 66 เท่านั้น</span>
+      </div>
+
+      <div class="info-item">
+        <strong>การตรวจสอบซ้ำ</strong>
+        <span>ระบบจะแสดงตำแหน่งของเลขที่พบซ้ำ</span>
+      </div>
+
+      <div class="info-item">
+        <strong>การส่งออกข้อมูล</strong>
+        <span>ดาวน์โหลดเป็น CSV โดยเลขยาวไม่เปลี่ยนเป็น E+12</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="resultCard" style="display:none;">
+    <div class="result-head">
+      <div>
+        <span class="section-kicker">Scan Results</span>
+        <h3 id="resultTitle"></h3>
+      </div>
+    </div>
+
+    <div id="duplicateSummary"></div>
+    <div id="result"></div>
+
+    <button id="exportBtn" type="button" onclick="exportCSV()">
+      ⬇️ ดาวน์โหลดตาราง CSV
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 <strong>MTI Labour Insurance Portal</strong> · Document Scanner
+</footer>
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script>
+<!-- Tesseract -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<script>
+// ===========================
+// STATE
+// ===========================
+let imageQueue = []; // { name, blob }
+let lastResults = [];
+
+// ===========================
+// RECOMMENDED 50-ITEM SETTINGS
+// ===========================
+const MAX_ITEMS_PER_BATCH = 50; // แนะนำสแกนครั้งละไม่เกิน 50 ราย
+const CPU_CORES = navigator.hardwareConcurrency || 4;
+const PARALLEL = Math.min(4, Math.max(2, CPU_CORES - 1)); // สมดุลเร็ว+นิ่ง ไม่กิน RAM เกินไป
+const PDF_SCALE = 1.8; // แม่นกว่า fast มาก แต่เร็วกว่า scale 3 เดิม
+const MAX_IMAGE_SIDE = 1700; // จำกัดขนาดภาพก่อน OCR เพื่อให้เร็วขึ้น
+const JPEG_QUALITY = 0.86;
+const OCR_LANG = "eng";
+const OCR_PSM = "6";
+
+// ===========================
+// DROP ZONE UI
+// ===========================
+const dropZone = document.getElementById("dropZone");
+const fileInput = document.getElementById("fileInput");
+
+dropZone.addEventListener("click", () => fileInput.click());
+dropZone.addEventListener("dragover", e => { e.preventDefault(); dropZone.classList.add("hover"); });
+dropZone.addEventListener("dragleave", () => dropZone.classList.remove("hover"));
+dropZone.addEventListener("drop", async e => {
+  e.preventDefault();
+  dropZone.classList.remove("hover");
+  await addFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener("change", async e => { await addFiles(e.target.files); });
+
+// ===========================
+// PDF → IMAGES  (scale=3 for sharper OCR)
+// ===========================
+async function pdfToImages(file) {
+  const pages = [];
+  const buffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const viewport = page.getViewport({ scale: PDF_SCALE }); // 50-mode: เร็วขึ้น แต่ยังชัดพออ่านเลข
+    const canvas = document.createElement("canvas");
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+    const blob = await new Promise(res => canvas.toBlob(res, "image/jpeg", JPEG_QUALITY));
+    pages.push({ name: `${file.name} หน้า${i}`, blob });
+  }
+  return pages;
+}
+
+// ===========================
+// IMAGE PRE-PROCESSING
+// ===========================
+async function preprocessImage(blob) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(blob);
+    img.onload = () => {
+      const maxSide = Math.max(img.width, img.height);
+      const scale = maxSide > MAX_IMAGE_SIDE ? MAX_IMAGE_SIDE / maxSide : 1;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+
+      const ctx = canvas.getContext("2d", { willReadFrequently: false });
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      // โหมด 50 ราย: ไม่วนปรับ pixel ทั้งภาพ เพราะช้ามาก
+      // ใช้ OCR เฉพาะตัวเลข + เลขขึ้นต้น 66 ช่วยคุมความแม่นแทน
+      canvas.toBlob(processedBlob => {
+        URL.revokeObjectURL(url);
+        resolve(processedBlob);
+      }, "image/jpeg", JPEG_QUALITY);
+    };
+    img.src = url;
+  });
+}
+
+// ===========================
+// ADD FILES
+// ===========================
+async function addFiles(fileList) {
+  const files = Array.from(fileList);
+  setStatus("⏳ กำลังโหลดไฟล์...");
+  for (const file of files) {
+    if (file.type === "application/pdf") {
+      const imgs = await pdfToImages(file);
+      imageQueue.push(...imgs);
+    } else {
+      imageQueue.push({ name: file.name, blob: file });
+    }
+  }
+  dropZone.classList.add("ready");
+  dropZone.innerHTML = imageQueue.length > MAX_ITEMS_PER_BATCH ? `✅ โหลดแล้ว ${imageQueue.length} หน้า — ระบบจะสแกนรอบนี้ ${MAX_ITEMS_PER_BATCH} หน้าแรก` : `✅ พร้อมสแกน ${imageQueue.length} หน้า`;
+  setStatus(imageQueue.length > MAX_ITEMS_PER_BATCH ? `โหลดสำเร็จ ${imageQueue.length} หน้า — แนะนำแบ่งรอบละ ${MAX_ITEMS_PER_BATCH} ราย ระบบจะสแกน ${MAX_ITEMS_PER_BATCH} หน้าแรกก่อน` : `โหลดสำเร็จ ${imageQueue.length} หน้า — กด "สแกนไฟล์" เพื่อเริ่ม`);
+}
+
+function clearAll() {
+  imageQueue = [];
+  fileInput.value = "";
+  dropZone.classList.remove("ready", "hover");
+  dropZone.innerHTML = '📥 คลิกหรือลากไฟล์มาวาง (รูปภาพ / PDF)<br><small style="color:#888">รองรับ JPG, PNG, WEBP, PDF — หลายไฟล์พร้อมกัน</small>';
+  document.getElementById("resultCard").style.display = "none";
+  document.getElementById("progress").style.display = "none";
+  document.getElementById("duplicateSummary").style.display = "none";
+  document.getElementById("exportBtn").style.display = "none";
+  lastResults = [];
+  setStatus("");
+}
+
+function setStatus(msg) {
+  document.getElementById("status").textContent = msg;
+}
+
+// ===========================
+// EXTRACT DATA FROM TEXT
+// ===========================
+function extractData(rawText, filename, ocrWords = []) {
+  const text = String(rawText || "").replace(/\s+/g, " ");
+
+  // เลขประจำตัวคนต่างด้าว: ต้องเป็นเลข 13 หลัก และต้องขึ้นต้นด้วย 66 เท่านั้น
+  // ตัวอย่างที่ผ่าน: 66XXXXXXXXXXX
+  const exactAlienMatches = text.match(/\b66\d{11}\b/g) || [];
+  let alienId = exactAlienMatches[0] || "-";
+
+  // Fallback: เผื่อ OCR อ่านเลขแบบมีเว้นวรรค เช่น 66 1234 5678 901
+  // จะรวมตัวเลขทั้งหมดแล้วหา pattern 66 + เลขอีก 11 ตัว
+  if (alienId === "-") {
+    const compactDigits = text.replace(/\D/g, "");
+    const compactMatch = compactDigits.match(/66\d{11}/);
+    alienId = compactMatch ? compactMatch[0] : "-";
+  }
+
+  // หมายเลข RA: ตัวเลข 18 หลัก
+  const raDigits = (text.match(/\b\d{18}\b/) || [null])[0];
+  const raNo = raDigits ? `RA${raDigits}` : "-";
+
+  return { filename, alienId, name: "-", passportNo: "-", raNo };
+}
+
+// ===========================
+// PARALLEL SCAN - 50 ITEM MODE
+// ===========================
+
+async function scanBatch(items, onProgress) {
+  const results = new Array(items.length);
+  let completed = 0;
+
+  // Create pool of workers
+  const workers = [];
+  for (let w = 0; w < Math.min(PARALLEL, items.length); w++) {
+    workers.push(
+      Tesseract.createWorker(OCR_LANG, 1, {
+        // OEM 1 = LSTM neural net only (most accurate)
+        // PSM 3 = auto page segmentation (default, works well for ID docs)
+        logger: () => {}
+      })
+    );
+  }
+
+  // Initialize workers
+  const initializedWorkers = await Promise.all(workers);
+  for (const worker of initializedWorkers) {
+    await worker.setParameters({
+      tessedit_ocr_engine_mode: "1",   // LSTM only
+      tessedit_pageseg_mode: OCR_PSM,      // fast segmentation
+      tessedit_char_whitelist: "0123456789",
+    });
+  }
+
+  // Process queue
+  let idx = 0;
+  async function runWorker(worker) {
+    while (idx < items.length) {
+      const i = idx++;
+      const item = items[i];
+      const processed = await preprocessImage(item.blob);
+      const { data } = await worker.recognize(processed);
+      console.log("OCR TEXT", item.name, data.text); // เปิด DevTools ดูข้อความ OCR ดิบได้
+      results[i] = extractData(data.text, item.name, data.words || []);
+      completed++;
+      onProgress(completed, items.length);
+    }
+  }
+
+  await Promise.all(initializedWorkers.map(runWorker));
+  await Promise.all(initializedWorkers.map(w => w.terminate()));
+
+  return results;
+}
+
+// ===========================
+// MAIN SCAN
+// ===========================
+async function startScan() {
+  if (imageQueue.length === 0) { setStatus("❌ กรุณาเลือกไฟล์ก่อน"); return; }
+
+  const btn = document.getElementById("scanBtn");
+  btn.disabled = true;
+  document.getElementById("progress").style.display = "block";
+  document.getElementById("resultCard").style.display = "none";
+  setStatus(`⚡ โหมด 50 ราย: ใช้ ${PARALLEL} workers, PDF scale ${PDF_SCALE}, OCR เฉพาะตัวเลขขึ้นต้น 66`);
+
+  const items = imageQueue.slice(0, MAX_ITEMS_PER_BATCH);
+  const startTime = performance.now();
+
+  try {
+    const results = await scanBatch(items, (done, total) => {
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("bar").style.width = pct + "%";
+      document.getElementById("progressText").textContent =
+        `สแกนแล้ว ${done} / ${total} หน้า (${pct}%)`;
+    });
+
+    lastResults = results;
+    renderTable(results);
+    const sec = ((performance.now() - startTime) / 1000).toFixed(1);
+    setStatus(`✅ ใช้เวลาสแกน ${sec} วินาที / ${results.length} หน้า`);
+  } catch (err) {
+    setStatus("❌ เกิดข้อผิดพลาด: " + err.message);
+  }
+
+  btn.disabled = false;
+  imageQueue = [];
+  dropZone.classList.remove("ready");
+  dropZone.innerHTML = '📥 คลิกหรือลากไฟล์มาวาง (รูปภาพ / PDF)<br><small style="color:#888">รองรับ JPG, PNG, WEBP, PDF — หลายไฟล์พร้อมกัน</small>';
+}
+
+// ===========================
+// RENDER TABLE
+// ===========================
+function analyzeDuplicates(rows) {
+  const map = {};
+  rows.forEach((row, index) => {
+    if (!row.alienId || row.alienId === "-") return;
+    if (!map[row.alienId]) map[row.alienId] = [];
+    map[row.alienId].push(index);
+  });
+
+  const duplicates = {};
+  Object.entries(map).forEach(([id, indices]) => {
+    if (indices.length > 1) duplicates[id] = indices;
+  });
+  return duplicates;
+}
+
+function renderTable(rows) {
+  const found = rows.filter(r => r.alienId !== "-").length;
+  const duplicates = analyzeDuplicates(rows);
+  const duplicateIds = Object.keys(duplicates);
+  const duplicateIndices = new Set(Object.values(duplicates).flat());
+
+  document.getElementById("resultTitle").textContent =
+    `✅ สแกนเสร็จ ${rows.length} หน้า — พบเลข 13 หลักที่ขึ้นต้นด้วย 66 จำนวน ${found} รายการ`;
+
+  const duplicateSummary = document.getElementById("duplicateSummary");
+  if (duplicateIds.length > 0) {
+    let detail = duplicateIds.map(id => {
+      const positions = duplicates[id].map(i => `#${i + 1}`).join(", ");
+      return `<div><strong>${id}</strong> — พบ ${duplicates[id].length} ครั้ง (${positions})</div>`;
+    }).join("");
+    duplicateSummary.innerHTML = `⚠️ พบเลขซ้ำ ${duplicateIds.length} หมายเลข${detail}`;
+    duplicateSummary.style.display = "block";
+  } else {
+    duplicateSummary.innerHTML = "✅ ไม่พบเลขประจำตัวคนต่างด้าวซ้ำ";
+    duplicateSummary.style.display = "block";
+  }
+
+  let html = `
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>ไฟล์</th>
+        <th>เลขประจำตัวคนต่างด้าว<br><small>13 หลัก / ขึ้นต้นด้วย 66</small></th>
+        <th>หมายเลข RA</th>
+        <th>สถานะ</th>
+      </tr>
+    </thead>
+    <tbody>
+  `;
+
+  rows.forEach((r, i) => {
+    const isDuplicate = duplicateIndices.has(i);
+    const idBadge = r.alienId !== "-"
+      ? (isDuplicate
+          ? `<span class="alien-id-dup">${r.alienId}</span>`
+          : `<span class="alien-id">${r.alienId}</span>`)
+      : `<span class="badge-miss">ไม่พบเลขที่ขึ้นต้นด้วย 66</span>`;
+
+    const raBadge = r.raNo !== "-"
+      ? `<span style="color:#0055cc;font-weight:600;font-family:monospace;">${r.raNo}</span>`
+      : `<span class="badge-miss">ไม่พบ</span>`;
+
+    const statusBadge = r.alienId === "-"
+      ? `<span class="badge-miss">ไม่พบเลข</span>`
+      : isDuplicate
+        ? `<span class="badge-dup">⚠️ ซ้ำ</span>`
+        : `<span style="color:#1a7a30;font-size:13px;">✅ ปกติ</span>`;
+
+    html += `
+    <tr${isDuplicate ? ' class="is-dup"' : ''}>
+      <td>${i + 1}</td>
+      <td style="font-size:12px;color:#666;max-width:180px;word-break:break-all;">${r.filename}</td>
+      <td>${idBadge}</td>
+      <td>${raBadge}</td>
+      <td>${statusBadge}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div>`;
+
+  document.getElementById("result").innerHTML = html;
+  document.getElementById("resultCard").style.display = "block";
+  document.getElementById("exportBtn").style.display = "block";
+  document.getElementById("progress").style.display = "none";
+  document.getElementById("resultCard").scrollIntoView({ behavior: "smooth" });
+}
+
+function exportCSV() {
+  const dups = analyzeDuplicates(lastResults);
+  const dupIdx = new Set(Object.values(dups).flat());
+
+  const rows = [
+    ["ลำดับ", "ไฟล์", "เลขประจำตัวคนต่างด้าว", "หมายเลข RA", "สถานะ"]
+  ];
+
+  lastResults.forEach((r, i) => {
+    const status =
+      r.alienId === "-"
+        ? "ไม่พบเลข"
+        : dupIdx.has(i)
+          ? "ซ้ำ"
+          : "ปกติ";
+
+    // บังคับให้ Excel อ่านเป็นข้อความ ไม่แปลงเป็น E+12
+    const alienIdForExcel =
+      r.alienId && r.alienId !== "-" && r.alienId !== "ERROR"
+        ? `="${r.alienId}"`
+        : r.alienId;
+
+    const raNoForExcel =
+      r.raNo && r.raNo !== "-"
+        ? `="${r.raNo}"`
+        : r.raNo;
+
+    rows.push([
+      i + 1,
+      r.filename,
+      alienIdForExcel,
+      raNoForExcel,
+      status
+    ]);
+  });
+
+  const csv = rows
+    .map(row =>
+      row.map(value =>
+        `"${String(value ?? "").replace(/"/g, '""')}"`
+      ).join(",")
+    )
+    .join("\n");
+
+  const blob = new Blob(
+    ["\uFEFF" + csv],
+    { type: "text/csv;charset=utf-8;" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download =
+    "สแกนต่างด้าว_" +
+    new Date().toISOString().slice(0, 10) +
+    ".csv";
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  URL.revokeObjectURL(url);
+}
+</script>
+
+<script>
+/* เพิ่ม class ให้กรอบตารางที่สร้างจาก JavaScript */
+const originalRenderTable = renderTable;
+renderTable = function(rows) {
+  originalRenderTable(rows);
+  const wrapper = document.querySelector("#result > div");
+  if (wrapper) wrapper.classList.add("table-wrap");
+};
+
+/* ปรับข้อความพื้นที่อัปโหลดหลังล้างข้อมูลและหลังสแกน */
+function resetDropZoneContent() {
+  dropZone.innerHTML =
+    'คลิกหรือลากไฟล์มาวาง' +
+    '<small>รองรับ JPG, PNG, WEBP และ PDF · แนะนำครั้งละไม่เกิน 50 ราย</small>';
+}
+
+const originalClearAll = clearAll;
+clearAll = function() {
+  originalClearAll();
+  resetDropZoneContent();
+  document.getElementById("bar").style.width = "0%";
+};
+
+const originalStartScan = startScan;
+startScan = async function() {
+  await originalStartScan();
+  resetDropZoneContent();
+};
+</script>
+
+</body>
+</html>
